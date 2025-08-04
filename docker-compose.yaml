@@ -1,0 +1,39 @@
+services:
+
+  mysql:
+    container_name: mysql
+    image: mysql:9.4.0
+    ports:
+      - 3306:3306
+    env_file:
+      - .env
+    restart: always
+
+  server:
+    depends_on:
+      - mysql
+    build:
+      context: ./it-site-backend
+      dockerfile: Dockerfile
+    container_name: server
+    ports:
+      - ${BACKEND_PORT}:${BACKEND_PORT}
+    env_file:
+      - .env
+      - /it-site-backend/.env
+    networks:
+      - default
+    restart: unless-stopped
+
+  client:
+    depends_on:
+      - server
+    build:
+      context: .
+      dockerfile: ./it-site-frontend/Dockerfile
+    container_name: client
+    ports:
+      - ${NGINX_PORT}:${NGINX_PORT}
+    env_file:
+      - .env
+      - /it-site-frontend/.env
