@@ -8,6 +8,8 @@ services:
     env_file:
       - .env
     restart: always
+    volumes:
+      - ./it-site-backend/sql/common:/docker-entrypoint-initdb.d
 
   server:
     depends_on:
