@@ -11,8 +11,32 @@ it-site/
 └── README.md
 ```
 
-## Environment Variables (`.env`)
-```bash
+## Setup Steps
+
+1. **Clone the repository** and ensure you have the following directories:
+    - `it-site-frontend`
+    - `it-site-backend`
+2. **Create the `.env` file** (see example below).
+3. **Add the nginx config file** (`nginx.conf`) if not present.
+4. **Copy Dockerfiles** to the respective sub-directories:
+    - `backend.dockerfile` → `./it-site-backend/Dockerfile`
+    - `frontend.dockerfile` → `./it-site-frontend/Dockerfile`
+5. **Set the API endpoint for the frontend** in `it-site-frontend/.env`:
+    ```
+    VITE_APP_SERVERURL="/api"
+    ```
+    Nginx will proxy API requests to the backend.
+6. **Start the containers:**
+    ```sh
+    docker compose up -d
+    ```
+
+---
+
+## Example Files
+
+### Environment Variables (`.env`)
+```
 # Frontend
 NGINX_PORT=80
 
@@ -23,7 +47,7 @@ BACKEND_PORT=3000  # Match backend port in it-site-backend/.env
 MYSQL_ROOT_PASSWORD=root
 ```
 
-## Nginx Configuration (`nginx.conf`)
+### Nginx Configuration (`nginx.conf`)
 ```nginx
 server {
   listen 80;
@@ -43,21 +67,4 @@ server {
     proxy_cache_bypass $http_upgrade;
   }
 }
-```
-
-## Dockerfile Placement
-- Copy `backend.dockerfile` to `./it-site-backend/Dockerfile`
-- Copy `frontend.dockerfile` to `./it-site-frontend/Dockerfile`
-
-
-## Frontend API Endpoint
-Set the API endpoint in `it-site-frontend/.env` to:
-```
-VITE_APP_SERVERURL="/api"
-```
-Nginx will serve as a reverse proxy for API requests.
-
-## Starting Containers
-```sh
-docker compose up -d
 ```
