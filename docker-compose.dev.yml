@@ -10,6 +10,7 @@ services:
     restart: always
     volumes:
       - ./it-site-backend/sql/common:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
 
   server:
     depends_on:
@@ -39,3 +40,6 @@ services:
     env_file:
       - .env
       - /it-site-frontend/.env
+
+volumes:
+  mysql_data:

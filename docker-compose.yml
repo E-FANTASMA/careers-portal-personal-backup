@@ -2,14 +2,22 @@ services:
 
   mysql:
     container_name: mysql
-    image: mysql:9.4.0
-    ports:
-      - 3306:3306
+    image: mysql:8.0
     env_file:
       - .env
-    restart: always
+    restart: unless-stopped
     volumes:
       - ./it-site-backend/sql/common:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - careers
 
   server:
     depends_on:
@@ -21,7 +29,7 @@ services:
     env_file:
       - .env
     networks:
-      - default
+      - careers
     restart: unless-stopped
 
   client:
@@ -33,3 +41,12 @@ services:
       - ${NGINX_PORT}:${NGINX_PORT}
     env_file:
       - .env
+    networks:
+      - careers
+
+volumes:
+  mysql_data:
+
+networks:
+  careers:
+    driver: bridge
