@@ -52,6 +52,6 @@ jobs:
         with:
           host: ${{ secrets.CAREERS_SERVER_HOST }}
           username: ${{ secrets.CAREERS_SERVER_USER }}
-          password: ${{ secrets.CAREERS_SERVER_PASSWORD }}
+          key: ${{ secrets.CAREERS_SERVER_PASSWORD }}
           source: "docker-compose.yml,.env"
           target: ${{ secrets.CAREERS_SERVER_ROOT_DIR }}
