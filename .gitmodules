@@ -1,6 +1,6 @@
 [submodule "it-site-backend"]
 	path = it-site-backend
-	url = git@github.com:Pan-AtlanticUniversity/it-site-backend.git
+	url = https://github.com/Pan-AtlanticUniversity/it-site-backend.git
 [submodule "it-site-frontend"]
 	path = it-site-frontend
-	url = git@github.com:Pan-AtlanticUniversity/it-site-frontend.git
+	url = https://github.com/Pan-AtlanticUniversity/it-site-frontend.git
