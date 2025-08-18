@@ -1,0 +1,35 @@
+services:
+
+  mysql:
+    container_name: mysql
+    image: mysql:9.4.0
+    ports:
+      - 3306:3306
+    env_file:
+      - .env
+    restart: always
+    volumes:
+      - ./it-site-backend/sql/common:/docker-entrypoint-initdb.d
+
+  server:
+    depends_on:
+      - mysql
+    image: pauictdev/careers-server
+    container_name: server
+    ports:
+      - ${BACKEND_PORT}:${BACKEND_PORT}
+    env_file:
+      - .env
+    networks:
+      - default
+    restart: unless-stopped
+
+  client:
+    depends_on:
+      - server
+    image: pauictdev/careers-client
+    container_name: client
+    ports:
+      - ${NGINX_PORT}:${NGINX_PORT}
+    env_file:
+      - .env
