@@ -14,8 +14,9 @@ it-site/
 ## Setup Steps
 
 1. **Clone the repository** and ensure you have the following directories:
-    - `it-site-frontend`
-    - `it-site-backend`
+```bash
+git clone --recurse-submodules https://github.com/Pan-AtlanticUniversity/careers-portal
+```
 2. **Create the `.env` file** (see example below).
 3. **Add the nginx config file** (`nginx.conf`) if not present.
 4. **Copy Dockerfiles** to the respective sub-directories:
