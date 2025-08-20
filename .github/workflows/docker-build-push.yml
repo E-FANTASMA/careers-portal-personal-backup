@@ -39,6 +39,10 @@ jobs:
           file: ./it-site-frontend/Dockerfile
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/careers-client:latest
+          build-args: |
+            VITE_APP_SERVERURL=${{ secrets.CAREERS_CLIENT_API_URL }}
+            VITE_RECAPTCHA_KEY=${{ secrets.CAREERS_CLIENT_RECAPTCHA_KEY }}
+            VITE_PUBLIC_VAPID_KEY=${{ secrets.CAREERS_CLIENT_VAPID_KEY }}
   
 
   deploy-to-prod:
