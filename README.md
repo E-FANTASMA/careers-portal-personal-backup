@@ -42,7 +42,7 @@ git clone --recurse-submodules https://github.com/Pan-AtlanticUniversity/careers
 NGINX_PORT=80
 
 # Backend
-BACKEND_PORT=3000  # Match backend port in it-site-backend/.env
+SERVER_PORT=3000  # Match backend port in it-site-backend/.env
 
 # MySQL
 MYSQL_ROOT_PASSWORD=root
