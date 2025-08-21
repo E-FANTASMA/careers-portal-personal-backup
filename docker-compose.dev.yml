@@ -3,6 +3,7 @@ services:
   mysql:
     container_name: mysql
     image: mysql:8.0
+    user: "999:999"
     environment:
       - MYSQL_USER=${DATABASE_USER}
       - MYSQL_PASSWORD=${DATABASE_PASSWORD}
@@ -22,6 +23,12 @@ services:
       - careers
     ports:
       - 3306:3306
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run/mysqld
 
   server:
     depends_on:

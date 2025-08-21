@@ -3,6 +3,7 @@ services:
   mysql:
     container_name: mysql
     image: mysql:8.0
+    user: "999:999"
     environment:
       - MYSQL_USER=${DATABASE_USER}
       - MYSQL_PASSWORD=${DATABASE_PASSWORD}
@@ -20,6 +21,12 @@ services:
         max-file: "3"
     networks:
       - careers
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run/mysqld
 
   server:
     depends_on:
