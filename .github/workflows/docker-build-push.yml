@@ -62,4 +62,4 @@ jobs:
 
           echo "${{ secrets.CAREERS_SERVER_PASSWORD }}" > id_rsa
           chmod 600 id_rsa
-          scp -i id_rsa -o StrictHostKeyChecking=no docker-compose.yml .env app@${{ secrets.CAREERS_SERVER_HOST }}:/home/app/Careers
+          scp -i id_rsa -o StrictHostKeyChecking=no docker-compose.yml .env ${{ secrets.CAREERS_SERVER_USER }}@${{ secrets.CAREERS_SERVER_HOST }}:${{ secrets.CAREERS_SERVER_ROOT_DIR }}
