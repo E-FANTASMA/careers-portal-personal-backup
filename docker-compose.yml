@@ -35,7 +35,7 @@ services:
       - careers
     restart: unless-stopped
     volumes:
-      - upload_data:/upload
+      - upload_data:/usr/src/app/upload
 
   client:
     depends_on:
