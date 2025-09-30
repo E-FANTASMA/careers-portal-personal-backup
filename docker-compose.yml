@@ -49,6 +49,8 @@ services:
       - server
     image: pauictdev/careers-client
     container_name: client
+    volumes:
+    
     ports:
       - ${NGINX_PORT}:${NGINX_PORT}
     env_file:
