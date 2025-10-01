@@ -50,7 +50,7 @@ services:
     image: pauictdev/careers-client
     container_name: client
     volumes:
-    
+      - ./ssl:/etc/nginx/ssl
     ports:
       - ${NGINX_PORT}:${NGINX_PORT}
     env_file:
